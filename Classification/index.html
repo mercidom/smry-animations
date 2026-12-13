@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classer le vivant : les champignons — SMRY</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height:100vh; color:#fff; padding:16px; display:flex; flex-direction:column; align-items:center;
+    background: radial-gradient(circle at 30% 20%, #2e1065, #0d0418); overflow:hidden;
+  }
+  h1 { font-size:1.4rem; text-align:center; }
+  .subtitle { color:rgba(255,255,255,.5); font-size:.85rem; text-align:center; margin:4px 0 14px; }
+  .slide {
+    width:100%; max-width:860px; min-height:54vh; border-radius:24px; padding:22px 30px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.15); position:relative;
+  }
+  .fade-in { animation: fadeIn .5s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:none;} }
+  h2 { font-size:1.25rem; color:#f0abfc; margin-bottom:12px; }
+  h3 { font-size:.95rem; color:#f0abfc; margin:10px 0 6px; }
+  p, li { font-size:.88rem; color:rgba(255,255,255,.85); line-height:1.5; }
+  ul { margin-left:18px; }
+  ol { margin-left:20px; }
+  .stamp { font-size:1.7rem; text-align:center; margin:4px 0 10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .chip {
+    flex:1 1 130px; border-radius:16px; padding:10px 12px; text-align:center;
+    border:1px solid rgba(217,70,239,.4); background:rgba(217,70,239,.1); animation: fadeIn .5s ease backwards;
+  }
+  .chip.hl { border-color:rgba(74,222,128,.7); background:rgba(34,197,94,.14); }
+  .chip .emo { font-size:1.5rem; display:block; }
+  .chip b { display:block; font-size:.82rem; margin-top:3px; color:#f0abfc; }
+  .chip.hl b { color:#86efac; }
+  .chip span { font-size:.72rem; color:rgba(255,255,255,.7); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card-mini {
+    border-radius:14px; padding:12px 14px; background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12); animation: fadeIn .5s ease backwards;
+  }
+  .card-mini .t { font-weight:700; font-style:italic; color:#f0abfc; font-size:.9rem; }
+  .card-mini .s { color:rgba(255,255,255,.6); font-size:.72rem; }
+  .stair { margin-top:4px; }
+  .stair .step {
+    display:flex; align-items:center; gap:10px; border-radius:12px; padding:7px 12px; margin:5px 0;
+    background:rgba(255,255,255,.05); border:1px solid rgba(217,70,239,.3); animation: fadeIn .5s ease backwards;
+  }
+  .stair .lvl { font-size:.68rem; font-weight:700; color:#f0abfc; width:76px; flex-shrink:0; }
+  .stair .val { font-size:.82rem; }
+  .stair .val i { color:#f0abfc; }
+  .name-row {
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px; border-radius:12px; padding:9px 14px;
+    margin:7px 0; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); animation: fadeIn .5s ease backwards;
+  }
+  .name-row .new { font-weight:700; font-style:italic; color:#86efac; font-size:.86rem; }
+  .name-row .old { font-style:italic; color:rgba(255,255,255,.5); font-size:.8rem; text-decoration:line-through; }
+  .name-row .arrow { color:#f0abfc; animation: slideArrow 1.3s ease-in-out infinite; display:inline-block; }
+  @keyframes slideArrow { 0%,100% { transform:translateX(0);} 50% { transform:translateX(5px);} }
+  .name-row .fr { font-size:.8rem; color:rgba(255,255,255,.85); }
+  .name-row .vern { font-size:.72rem; color:rgba(240,171,252,.9); }
+  .edible { border-left:4px solid #22c55e; }
+  .deadly { border-left:4px solid #ef4444; background:rgba(239,68,68,.08); }
+  .note { background:rgba(217,70,239,.12); border:1px solid rgba(217,70,239,.45); border-radius:14px; padding:11px 15px; font-size:.84rem; margin-top:10px; animation: fadeIn .5s ease .4s backwards; }
+  .warn { background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.5); border-radius:14px; padding:11px 15px; font-size:.84rem; margin-top:10px; animation: fadeIn .5s ease .5s backwards; }
+  .controls { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; justify-content:center; }
+  .btn { padding:8px 18px; border-radius:999px; cursor:pointer; font-size:.85rem; background:transparent; color:rgba(255,255,255,.85); border:1px solid rgba(255,255,255,.3); transition:all .2s; }
+  .btn:hover { background:rgba(255,255,255,.12); }
+  .btn.main { background:#d946ef; color:#fff; border-color:transparent; font-weight:700; }
+  .dots { display:flex; gap:7px; margin-top:12px; justify-content:center; }
+  .dot { width:9px; height:9px; border-radius:999px; border:none; cursor:pointer; background:rgba(255,255,255,.25); transition:width .3s; }
+  .dot.on { width:26px; background:#f0abfc; }
+  .counter { margin-top:10px; font-size:.75rem; color:rgba(255,255,255,.4); }
+  .footer { position:fixed; bottom:6px; left:0; right:0; text-align:center; font-size:.62rem; color:rgba(255,255,255,.3); padding:0 10px; }
+  @media (max-width:640px) {
+    body { overflow:auto; padding:10px; }
+    .slide { min-height:auto; padding:15px; }
+    h2 { font-size:1.05rem; }
+    .grid2 { grid-template-columns:1fr; }
+    .stair .lvl { width:64px; font-size:.6rem; }
+  }
+</style>
+</head>
+<body>
+<h1>🍄 Classer le vivant : les champignons</h1>
+<p class="subtitle">Société Mycologique de La Roche-sur-Yon — du règne à l'espèce</p>
+
+<div class="slide" id="slide"></div>
+
+<div class="controls">
+  <button class="btn" onclick="step(-1)">← Précédent</button>
+  <button class="btn main" id="play-btn" onclick="togglePlay()">⏸ Pause</button>
+  <button class="btn" onclick="step(1)">Suivant →</button>
+</div>
+<div class="dots" id="dots"></div>
+<div class="counter" id="counter"></div>
+<p class="footer">Animation réalisée à partir des panneaux pédagogiques SMF et de la « Synthèse liste champi 2026 » de la SMRY, par l'IA française Mistral 🍄 · Flèches du clavier : naviguer</p>
+
+<script>
+const SLIDES = [
+{ title:"L'escalier taxonomique 🪜 : le cèpe de Bordeaux", html:`
+  <div class="grid2">
+    <div>
+      <p style="margin-bottom:8px">Du général au particulier, chaque espèce occupe une marche précise. Exemple filé avec le <b>cèpe de Bordeaux</b> :</p>
+      <div class="stair">
+        <div class="step" style="animation-delay:.1s"><span class="lvl">Règne</span><span class="val"><i>Fungi</i> — les champignons</span></div>
+        <div class="step" style="animation-delay:.2s"><span class="lvl">Division</span><span class="val"><i>Basidiomycota</i> — spores sur basides</span></div>
+        <div class="step" style="animation-delay:.3s"><span class="lvl">Classe</span><span class="val"><i>Agaricomycetes</i></span></div>
+        <div class="step" style="animation-delay:.4s"><span class="lvl">Ordre</span><span class="val"><i>Boletales</i></span></div>
+        <div class="step" style="animation-delay:.5s"><span class="lvl">Famille</span><span class="val"><i>Boletaceae</i> — les bolets</span></div>
+        <div class="step" style="animation-delay:.6s"><span class="lvl">Genre</span><span class="val"><i>Boletus</i></span></div>
+        <div class="step" style="animation-delay:.7s"><span class="lvl">Espèce</span><span class="val"><i>edulis</i> (« comestible » !)</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="stamp">🍄</div>
+      <p style="text-align:center"><b>Boletus edulis</b></p>
+      <p style="text-align:center;font-size:.82rem;color:rgba(255,255,255,.7)">Cèpe de Bordeaux — « Gros pied »</p>
+      <div class="note">🍽️ Bon comestible, mycorhizien : récolté par la SMRY en 2026, comme son cousin le cèpe bronzé <i>Boletus aereus</i>.</div>
+    </div>
+  </div>`},
+
+{ title:"Quelques familles emblématiques de la saison 🏘️", html:`
+  <p>Les familles rassemblent des genres proches. Parmi celles vues lors des sorties SMRY 2026 :</p>
+  <ul style="margin-top:6px">
+    <li style="margin-bottom:4px">🍄 <b>Boletaceae</b> — <i>Boletus edulis</i>, <i>B. aereus</i>, <i>Neoboletus erythropus</i> (bolet à pied rouge)</li>
+    <li style="margin-bottom:4px">🔴 <b>Russulaceae</b> — <i>Lactarius deliciosus</i> (lactaire délicieux), <i>L. sanguifluus</i> (lactaire sanguin, le « Catalan »)</li>
+    <li style="margin-bottom:4px">🎩 <b>Amanitaceae</b> — <i>Amanita caesarea</i> (oronge)… mais aussi la mortelle <i>A. phalloïdes</i></li>
+    <li style="margin-bottom:4px">⚪ <b>Agaricaceae</b> — <i>Agaricus campestris</i> (rosé des prés), <i>Macrolepiota procera</i> (coulemelle)</li>
+    <li style="margin-bottom:4px">🎺 <b>Hydnaceae</b> — <i>Cantharellus cibarius</i> (girolle), <i>Craterellus cornucopioides</i> (trompette des morts), <i>Hydnum repandum</i> (pied de mouton)</li>
+  </ul>
+  <div class="note">🔬 Des caractères communs (hyménium, spores, écologie) définissent chaque marche : genre, famille, ordre… La classification se fonde sur l'observation !</div>`},
+
+{ title:"Le nom scientifique : un binôme latin 🏛️", html:`
+  <p>Chaque espèce porte un <b>nom scientifique unique</b> : le <b>genre</b> + l'<b>épithète</b>, en latin, valables dans le monde entier.</p>
+  <div class="grid2" style="margin-top:8px">
+    <div>
+      <div class="name-row edible"><span class="new">Boletus edulis</span><span class="fr">— <i>edulis</i> = « comestible »</span></div>
+      <div class="name-row deadly"><span class="new">Amanita phalloïdes</span><span class="fr">— « en forme de phallus »</span></div>
+      <div class="name-row"><span class="new">Amanita muscaria</span><span class="fr">— <i>muscaria</i> = « des mouches » : la tue-mouches</span></div>
+      <div class="name-row"><span class="new">Fistulina hepatica</span><span class="fr">— <i>hepatica</i> = « foie » : la langue de bœuf</span></div>
+    </div>
+    <div>
+      <p>Le nom latin <b>raconte</b> : la forme, la couleur, l'odeur, l'usage ou le découvreur de l'espèce.</p>
+      <p style="margin-top:6px">À côté, le <b>nom vernaculaire</b> français varie selon les régions et les usages : coulemelle, oronge, jaunotte, bidaou…</p>
+      <div class="note">🌍 Un même champignon peut avoir dix noms de pays, mais un seul nom scientifique : celui de la science, partout identique.</div>
+    </div>
+  </div>`},
+
+{ title:"Quand les champignons changent de nom 🔄", html:`
+  <p>La classification évolue avec la science (ADN, microscopie) : certaines espèces changent de genre ! Exemples issus des récoltes SMRY 2026 :</p>
+  <div style="margin-top:6px">
+    <div class="name-row edible"><span class="old">Lepiota procera</span><span class="arrow">→</span><span class="new">Macrolepiota procera</span><span class="fr">Lépiote élevée</span><span class="vern">Coulemelle, Parasol, Baguette de tambour</span></div>
+    <div class="name-row edible"><span class="old">Boletus erythropus</span><span class="arrow">→</span><span class="new">Neoboletus erythropus</span><span class="fr">Bolet à pied rouge, « la récompense du mycologue »</span></div>
+    <div class="name-row deadly"><span class="old">Entoloma lividum</span><span class="arrow">→</span><span class="new">Entoloma sinuatum</span><span class="fr">Entolome livide</span><span class="vern">Le perfide</span></div>
+    <div class="name-row"><span class="old">Cantharellus tubaeformis</span><span class="arrow">→</span><span class="new">Craterellus tubaeformis</span><span class="fr">Chanterelle en tube</span></div>
+    <div class="name-row"><span class="old">Boletus satanas</span><span class="arrow">→</span><span class="new">Rubroboletus satanas</span><span class="fr">Bolet satan</span></div>
+  </div>
+  <div class="note">📚 L'ancien nom reste une <b>synonymie</b> : les livres anciens parlent encore de <i>Lepiota</i> ou <i>Psalliota</i>… d'où l'intérêt de toujours vérifier le nom actuel !</div>`},
+
+{ title:"Résumé de la classification 🧾", html:`
+  <div class="grid2">
+    <div>
+      <h3>🟠 Pas des champignons… mais étudiés par les mycologues !</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:.76rem;margin-top:2px">
+        <tr style="color:#f0abfc;text-align:left">
+          <th style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.2)"></th>
+          <th style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.2)">LE BLOB</th>
+          <th style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.2)">Fleur de tan</th>
+        </tr>
+        <tr><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#f0abfc;font-weight:700">Règne</td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Protistes</i></td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Protistes</i></td></tr>
+        <tr><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#f0abfc;font-weight:700">Division</td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Myxomycota</i></td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Myxomycota</i></td></tr>
+        <tr><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#f0abfc;font-weight:700">Classe</td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Myxomycetes</i></td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Myxomycetes</i></td></tr>
+        <tr><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#f0abfc;font-weight:700">Ordre</td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Physarales</i></td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Physarales</i></td></tr>
+        <tr><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#f0abfc;font-weight:700">Famille</td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Physaraceae</i></td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Physaraceae</i></td></tr>
+        <tr><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#f0abfc;font-weight:700">Genre</td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Physarum</i></td><td style="padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Fuligo</i></td></tr>
+        <tr><td style="padding:3px 6px;color:#f0abfc;font-weight:700">Espèce</td><td style="padding:3px 6px"><i>polycephalum</i></td><td style="padding:3px 6px"><i>septica</i></td></tr>
+      </table>
+      <p style="font-size:.75rem;color:rgba(255,255,255,.6);margin-top:6px">Le blob (<i>Physarum polycephalum</i>) et la fleur de tan (<i>Fuligo septica</i>) : des myxomycètes longtemps étudiés par les mycologues… mais rangés chez les Protistes !</p>
+      <h3>🧀 Deux ascomycètes</h3>
+      <div class="name-row edible"><span class="new">Morchella esculenta</span><span class="fr">Morille</span><span class="vern">Ascomycota → Pezizomycetes → Pezizales → Morchellaceae</span></div>
+      <div class="name-row edible"><span class="new">Tuber melanosporum</span><span class="fr">Truffe noire</span><span class="vern">Ascomycota → Pezizomycetes → Pezizales → Tuberaceae</span></div>
+    </div>
+    <div>
+      <h3>🍄 Quatre basidiomycètes : l'escalier décliné</h3>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.6)">Tous quatre : Règne <i>Fungi</i> → Division <i>Basidiomycota</i> → Classe <i>Agaricomycetes</i></p>
+      <table style="width:100%;border-collapse:collapse;font-size:.76rem;margin-top:4px">
+        <tr style="color:#f0abfc;text-align:left">
+          <th style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.2)">Espèce</th>
+          <th style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.2)">Ordre</th>
+          <th style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.2)">Famille</th>
+          <th style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.2)">Genre</th>
+        </tr>
+        <tr><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Boletus edulis</i><br><span style="color:rgba(255,255,255,.55);font-size:.7rem">Cèpe de Bordeaux</span></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Boletales</i></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Boletaceae</i></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Boletus</i></td></tr>
+        <tr><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Amanita caesarea</i><br><span style="color:rgba(255,255,255,.55);font-size:.7rem">Oronge</span></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Agaricales</i></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Amanitaceae</i></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Amanita</i></td></tr>
+        <tr><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Cantharellus cibarius</i><br><span style="color:rgba(255,255,255,.55);font-size:.7rem">Girolle</span></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Cantharellales</i></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Hydnaceae</i></td><td style="padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)"><i>Cantharellus</i></td></tr>
+        <tr><td style="padding:4px 6px"><i>Lactarius deliciosus</i><br><span style="color:rgba(255,255,255,.55);font-size:.7rem">Lactaire délicieux</span></td><td style="padding:4px 6px"><i>Russulales</i></td><td style="padding:4px 6px"><i>Russulaceae</i></td><td style="padding:4px 6px"><i>Lactarius</i></td></tr>
+      </table>
+      <h3>🔬 Taxon ou espèce ?</h3>
+      <p style="font-size:.82rem"><b>Un taxon</b> est toute unité de classification, à n'importe quel niveau : le règne, la division, la classe, l'ordre, la famille, le genre… chacun est un taxon.</p>
+      <p style="font-size:.82rem;margin-top:4px"><b>L'espèce</b> est le taxon de base : elle regroupe des individus qui se ressemblent et se reproduisent entre eux. C'est elle qui porte le <b>binôme latin</b> (genre + épithète).</p>
+    </div>
+  </div>`},
+];
+
+let idx = 0, playing = true, timer = null;
+
+function render(){
+  const s = SLIDES[idx];
+  const el = document.getElementById("slide");
+  el.className = "slide fade-in";
+  el.innerHTML = `<h2>${s.title}</h2>` + s.html;
+  document.getElementById("dots").innerHTML = SLIDES.map((_,i)=>
+    `<button class="dot ${i===idx?"on":""}" onclick="goTo(${i})"></button>`).join("");
+  document.getElementById("counter").textContent = `${idx+1} / ${SLIDES.length}`;
+}
+function tick(){ idx = (idx+1)%SLIDES.length; render(); }
+function togglePlay(){
+  playing = !playing;
+  document.getElementById("play-btn").textContent = playing ? "⏸ Pause" : "▶ Lecture";
+  if (timer) { clearInterval(timer); timer = null; }
+  if (playing) timer = setInterval(tick, 9000);
+}
+function step(d){ idx = (idx+d+SLIDES.length)%SLIDES.length; render(); }
+function goTo(i){ idx = i; render(); }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); step(1); }
+  if (e.key === "ArrowLeft") step(-1);
+});
+
+render();
+if (playing) timer = setInterval(tick, 9000);
+</script>
+</body>
+</html>
